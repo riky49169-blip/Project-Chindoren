@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% import "_icons.html" as icons %}
+{% block title %}{{ product.name }} — CHINDOREN{% endblock %}
+{% block content %}
+
+<div class="container">
+  <div class="product-detail">
+    <div class="pd-art">
+      {{ icons.product_icon(product.icon) }}
+      <span class="corner-sku">{{ product.sku }}</span>
+    </div>
+
+    <div class="pd-info">
+      <span class="eyebrow">{{ product.category }} — Drop {{ '%02d'|format(product.drop) }}</span>
+      <h1>{{ product.name }}</h1>
+      <div class="pd-price">
+        <span class="price">{{ format_price(product.price) }}</span>
+        {% if product.compare_at %}<span class="price-strike">{{ format_price(product.compare_at) }}</span>{% endif %}
+      </div>
+      <p class="pd-desc">{{ product.description }}</p>
+
+      <form method="post" action="{{ url_for('add_to_cart', product_id=product.id) }}">
+        <div class="option-group">
+          <span class="option-label">Color</span>
+          <div class="option-swatches">
+            {% for c in product.colors %}
+            <label class="swatch">
+              <input type="radio" name="color" value="{{ c }}" {{ 'checked' if loop.first }}>
+              {{ c }}
+            </label>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="option-group">
+          <span class="option-label">Size</span>
+          <div class="option-swatches">
+            {% for s in product.sizes %}
+            <label class="swatch">
+              <input type="radio" name="size" value="{{ s }}" {{ 'checked' if loop.first }}>
+              {{ s }}
+            </label>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="qty-row">
+          <span class="option-label" style="margin:0;">Qty</span>
+          <div class="qty-stepper">
+            <button type="button" onclick="stepQty(-1)" aria-label="Kurangi">−</button>
+            <input type="number" id="qtyInput" name="qty" value="1" min="1" max="{{ product.stock }}">
+            <button type="button" onclick="stepQty(1)" aria-label="Tambah">+</button>
+          </div>
+          <span class="stock-note">{{ product.stock }} in stock</span>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Add to Bag</button>
+      </form>
+
+      <div class="meta-list">
+        <div class="meta-row"><span class="k">SKU</span><span class="mono">{{ product.sku }}</span></div>
+        <div class="meta-row"><span class="k">Category</span><span>{{ product.category }}</span></div>
+        <div class="meta-row"><span class="k">Shipping</span><span>2–5 hari kerja, gratis di atas Rp500rb</span></div>
+        <div class="meta-row"><span class="k">Returns</span><span>7 hari tukar ukuran</span></div>
+      </div>
+    </div>
+  </div>
+
+  {% if related %}
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">More</span>
+        <h2>You might also like</h2>
+      </div>
+    </div>
+    <div class="product-grid">
+      {% for p in related %}
+      <a class="ticket" href="{{ url_for('product_detail', product_id=p.id) }}">
+        <div class="ticket-tags">{% for t in p.tags %}<span class="tag tag-{{ t }}">{{ t }}</span>{% endfor %}</div>
+        <div class="ticket-art">{{ icons.product_icon(p.icon) }}</div>
+        <hr class="ticket-divider">
+        <div class="ticket-sku">{{ p.sku }}</div>
+        <h3>{{ p.name }}</h3>
+        <div class="price-row"><span class="price">{{ format_price(p.price) }}</span></div>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+</div>
+
+<script>
+function stepQty(delta){
+  const input = document.getElementById('qtyInput');
+  let val = parseInt(input.value || '1', 10) + delta;
+  const max = parseInt(input.max || '99', 10);
+  if (val < 1) val = 1;
+  if (val > max) val = max;
+  input.value = val;
+}
+</script>
+{% endblock %}

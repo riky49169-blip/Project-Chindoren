@@ -1,0 +1,55 @@
+# CHINDOREN — Merchandise Store
+
+Website merchandise store berbasis Flask, dengan desain "signal / frequency"
+streetwear brand: kartu produk bergaya tag/tiket, tipografi condensed bold,
+palet ink-navy + cobalt blue.
+
+## Fitur
+
+- **Homepage** — hero, kategori, banner drop terbaru, produk unggulan
+- **Halaman Browsing Produk** (`/products`) — filter kategori, pencarian, sorting harga/terbaru
+- **Halaman Detail Produk** (`/product/<id>`) — pilih warna & ukuran, quantity stepper, produk terkait
+- **Keranjang Belanja** (`/cart`) — update qty, hapus item, ringkasan harga, gratis ongkir otomatis di atas Rp500rb
+- **Checkout** (`/checkout`) — form alamat pengiriman, pilihan metode pembayaran (Transfer/QRIS/COD)
+- **Konfirmasi Pesanan** (`/order/success`) — nomor order & ringkasan
+
+## Struktur Proyek
+
+```
+chindoren_store/
+├── app.py                  # Routes & logic Flask
+├── products.py             # Data katalog produk (in-memory)
+├── requirements.txt
+├── static/
+│   ├── css/style.css       # Semua styling
+│   └── js/                 # (opsional, untuk pengembangan lanjutan)
+└── templates/
+    ├── base.html            # Layout header/footer
+    ├── _icons.html          # Macro ikon SVG produk
+    ├── index.html           # Homepage
+    ├── products.html        # Halaman browsing produk
+    ├── product.html         # Halaman detail produk
+    ├── cart.html            # Halaman keranjang
+    ├── checkout.html        # Halaman checkout
+    ├── order_success.html   # Konfirmasi pesanan
+    └── 404.html
+```
+
+## Cara Menjalankan
+
+```bash
+pip install -r requirements.txt
+python app.py
+```
+
+Lalu buka `http://localhost:5000` di browser.
+
+## Catatan Pengembangan Lanjutan
+
+- Data produk saat ini disimpan in-memory di `products.py`. Untuk produksi,
+  ganti dengan database (SQLite/PostgreSQL) via SQLAlchemy.
+- Keranjang memakai Flask session (cookie-based) — cukup untuk demo/single-user,
+  untuk skala besar sebaiknya pindah ke database + user login.
+- Checkout saat ini mensimulasikan pembuatan order (tidak terhubung ke payment
+  gateway asli). Untuk produksi, integrasikan dengan Midtrans/Xendit dsb.
+- Ganti `app.secret_key` di `app.py` sebelum deploy ke production.

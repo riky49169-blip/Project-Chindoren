@@ -1,0 +1,208 @@
+# products.py — in-memory product catalog for CHINDOREN
+# Each product has an "icon" key that maps to an inline SVG illustration
+# rendered in the templates (no external image files needed).
+
+PRODUCTS = [
+    {
+        "id": 1,
+        "sku": "CHD-HD-001",
+        "name": "Ink Static Hoodie",
+        "category": "Apparel",
+        "price": 549000,
+        "compare_at": 649000,
+        "drop": 3,
+        "icon": "hoodie",
+        "colors": ["Ink Black", "Bone"],
+        "sizes": ["S", "M", "L", "XL"],
+        "description": (
+            "Heavyweight 400gsm fleece hoodie with a cracked-signal print "
+            "across the chest. Boxy fit, ribbed cuffs, kangaroo pocket."
+        ),
+        "tags": ["new", "bestseller"],
+        "stock": 24,
+    },
+    {
+        "id": 2,
+        "sku": "CHD-TS-014",
+        "name": "Frequency Tee",
+        "category": "Apparel",
+        "price": 219000,
+        "compare_at": None,
+        "drop": 3,
+        "icon": "tee",
+        "colors": ["Ink Black", "Bone", "Cobalt"],
+        "sizes": ["S", "M", "L", "XL", "XXL"],
+        "description": (
+            "Garment-dyed heavyweight cotton tee with a waveform graphic "
+            "printed puff-ink on the back panel."
+        ),
+        "tags": ["new"],
+        "stock": 51,
+    },
+    {
+        "id": 3,
+        "sku": "CHD-TS-009",
+        "name": "Static Logo Tee",
+        "category": "Apparel",
+        "price": 199000,
+        "compare_at": None,
+        "drop": 2,
+        "icon": "tee",
+        "colors": ["Bone", "Rust"],
+        "sizes": ["S", "M", "L", "XL"],
+        "description": "Classic fit tee with the CHINDOREN wordmark distressed across the chest.",
+        "tags": [],
+        "stock": 38,
+    },
+    {
+        "id": 4,
+        "sku": "CHD-JK-002",
+        "name": "Signal Jacket",
+        "category": "Apparel",
+        "price": 899000,
+        "compare_at": None,
+        "drop": 3,
+        "icon": "jacket",
+        "colors": ["Ink Black"],
+        "sizes": ["M", "L", "XL"],
+        "description": (
+            "Water-resistant shell jacket with taped seams and a hidden "
+            "interior pocket for your ticket stubs."
+        ),
+        "tags": ["new", "limited"],
+        "stock": 9,
+    },
+    {
+        "id": 5,
+        "sku": "CHD-CP-005",
+        "name": "Low-Freq Cap",
+        "category": "Headwear",
+        "price": 189000,
+        "compare_at": None,
+        "drop": 2,
+        "icon": "cap",
+        "colors": ["Ink Black", "Cobalt"],
+        "sizes": ["One Size"],
+        "description": "Structured 6-panel cap with a curved embroidered dial mark above the brim.",
+        "tags": ["bestseller"],
+        "stock": 60,
+    },
+    {
+        "id": 6,
+        "sku": "CHD-BN-011",
+        "name": "Static Beanie",
+        "category": "Headwear",
+        "price": 149000,
+        "compare_at": None,
+        "drop": 1,
+        "icon": "beanie",
+        "colors": ["Ink Black", "Bone"],
+        "sizes": ["One Size"],
+        "description": "Ribbed knit beanie, fold cuff, woven tag at the seam.",
+        "tags": [],
+        "stock": 45,
+    },
+    {
+        "id": 7,
+        "sku": "CHD-TB-007",
+        "name": "Carrier Tote",
+        "category": "Accessories",
+        "price": 159000,
+        "compare_at": None,
+        "drop": 2,
+        "icon": "tote",
+        "colors": ["Bone"],
+        "sizes": ["One Size"],
+        "description": "Heavy canvas tote, reinforced base, screen-printed frequency chart.",
+        "tags": [],
+        "stock": 33,
+    },
+    {
+        "id": 8,
+        "sku": "CHD-SK-020",
+        "name": "Dial Socks (2-Pack)",
+        "category": "Accessories",
+        "price": 89000,
+        "compare_at": None,
+        "drop": 1,
+        "icon": "socks",
+        "colors": ["Mixed"],
+        "sizes": ["One Size"],
+        "description": "Two pairs of crew socks with jacquard dial-tick pattern.",
+        "tags": [],
+        "stock": 70,
+    },
+    {
+        "id": 9,
+        "sku": "CHD-PN-030",
+        "name": "Signal Pin Set",
+        "category": "Accessories",
+        "price": 69000,
+        "compare_at": None,
+        "drop": 1,
+        "icon": "pin",
+        "colors": ["Multi"],
+        "sizes": ["One Size"],
+        "description": "Set of 3 hard enamel pins from the original CHINDOREN dial marks.",
+        "tags": ["new"],
+        "stock": 80,
+    },
+    {
+        "id": 10,
+        "sku": "CHD-PR-041",
+        "name": "Transmission Print",
+        "category": "Prints",
+        "price": 249000,
+        "compare_at": None,
+        "drop": 2,
+        "icon": "print",
+        "colors": ["Bone"],
+        "sizes": ["A2", "A3"],
+        "description": "Risograph print on 250gsm stock, numbered edition of 200.",
+        "tags": ["limited"],
+        "stock": 18,
+    },
+    {
+        "id": 11,
+        "sku": "CHD-PR-039",
+        "name": "Dial Chart Print",
+        "category": "Prints",
+        "price": 249000,
+        "compare_at": None,
+        "drop": 1,
+        "icon": "print",
+        "colors": ["Ink Black"],
+        "sizes": ["A2", "A3"],
+        "description": "Riso print mapping the full CHINDOREN dial-mark system, edition of 200.",
+        "tags": [],
+        "stock": 22,
+    },
+    {
+        "id": 12,
+        "sku": "CHD-MG-050",
+        "name": "Static Mug",
+        "category": "Accessories",
+        "price": 119000,
+        "compare_at": None,
+        "drop": 1,
+        "icon": "mug",
+        "colors": ["Ink Black", "Bone"],
+        "sizes": ["One Size"],
+        "description": "Matte-glazed ceramic mug, 350ml, wraparound waveform print.",
+        "tags": [],
+        "stock": 40,
+    },
+]
+
+CATEGORIES = ["Apparel", "Headwear", "Accessories", "Prints"]
+
+
+def get_product(product_id):
+    for p in PRODUCTS:
+        if p["id"] == product_id:
+            return p
+    return None
+
+
+def format_price(amount):
+    return "Rp{:,.0f}".format(amount).replace(",", ".")

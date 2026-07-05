@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% import "_icons.html" as icons %}
+{% block title %}Bag — CHINDOREN{% endblock %}
+{% block content %}
+
+<div class="container" style="padding-top:40px; padding-bottom:80px;">
+  <span class="eyebrow">Your Bag</span>
+  <h1 style="font-family:var(--display); font-size:clamp(32px,5vw,52px); margin:6px 0 30px;">Bag ({{ cart_count }})</h1>
+
+  {% if items %}
+  <div class="cart-layout">
+    <form method="post" action="{{ url_for('update_cart') }}">
+      <div>
+        {% for item in items %}
+        <div class="cart-line">
+          <div class="cl-art">{{ icons.product_icon(item.product.icon) }}</div>
+          <div>
+            <div class="cl-name">{{ item.product.name }}</div>
+            <div class="cl-variant">{{ item.color }} / {{ item.size }} · {{ item.product.sku }}</div>
+          </div>
+          <div class="cl-qty">
+            <input type="number" name="qty_{{ item.key }}" value="{{ item.qty }}" min="0">
+          </div>
+          <div class="cl-total">{{ format_price(item.line_total) }}</div>
+        </div>
+        {% endfor %}
+      </div>
+      <div style="display:flex; gap:12px; margin-top:20px;">
+        <button type="submit" class="btn btn-outline">Update Bag</button>
+        <a href="{{ url_for('products_page') }}" class="btn btn-outline">Continue Shopping</a>
+      </div>
+    </form>
+
+    <div>
+      {% for item in items %}
+      <form method="post" action="{{ url_for('remove_from_cart', key=item.key) }}" style="display:none;" id="remove-{{ loop.index }}"></form>
+      {% endfor %}
+      <div class="summary-box">
+        <h3>Order Summary</h3>
+        <div class="summary-row"><span>Subtotal</span><span class="mono">{{ format_price(subtotal) }}</span></div>
+        <div class="summary-row"><span>Shipping</span><span class="mono">{{ 'FREE' if shipping == 0 else format_price(shipping) }}</span></div>
+        <div class="summary-row total"><span>Total</span><span class="mono">{{ format_price(total) }}</span></div>
+        <a href="{{ url_for('checkout') }}" class="btn btn-primary btn-block" style="margin-top:20px;">Checkout</a>
+        {% if subtotal < 500000 %}
+        <p class="dim" style="font-size:12px; margin-top:12px;">Belanja {{ format_price(500000 - subtotal) }} lagi untuk gratis ongkir.</p>
+        {% endif %}
+      </div>
+
+      <div style="margin-top:16px;">
+        {% for item in items %}
+        <button form="remove-{{ loop.index }}" class="cl-remove" type="submit" style="background:none;border:none;padding:0;">Remove {{ item.product.name }}</button><br>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <span class="eyebrow">Empty signal</span>
+    <p>Bagmu masih kosong.</p>
+    <a class="btn btn-primary" href="{{ url_for('products_page') }}" style="margin-top:14px;">Start Shopping</a>
+  </div>
+  {% endif %}
+</div>
+
+{% endblock %}

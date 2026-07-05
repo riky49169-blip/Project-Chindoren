@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% import "_icons.html" as icons %}
+{% block content %}
+
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="container hero-inner">
+    <div>
+      <span class="eyebrow">Drop {{ '%02d'|format(latest_drop) }} — Out Now</span>
+      <h1>WEAR<br>YOUR<br><span>SIGNAL</span></h1>
+      <p>CHINDOREN builds streetwear for people who run on their own frequency — heavyweight fabrics, small-batch drops, no noise.</p>
+      <div class="hero-actions">
+        <a href="{{ url_for('products_page') }}" class="btn btn-primary">Shop All</a>
+        <a href="{{ url_for('products_page', category='Apparel') }}" class="btn btn-outline">Apparel</a>
+      </div>
+    </div>
+    <div class="hero-dial">
+      <svg viewBox="0 0 100 100" fill="none" stroke="var(--cobalt)" stroke-width="2">
+        <circle cx="50" cy="50" r="46" stroke="var(--line)"/>
+        <circle cx="50" cy="50" r="30"/>
+        <line x1="50" y1="50" x2="50" y2="18"/>
+        <line x1="50" y1="50" x2="72" y2="62"/>
+        <circle cx="50" cy="50" r="3" fill="var(--cobalt)" stroke="none"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="section container">
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">Browse</span>
+      <h2>Shop by Category</h2>
+    </div>
+  </div>
+  <div class="category-strip">
+    {% for cat in categories %}
+    <a href="{{ url_for('products_page', category=cat) }}">
+      {{ cat }} <span class="dim">→</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section container">
+  <div class="drop-banner">
+    <div>
+      <span class="eyebrow">Latest Release</span>
+      <h2 style="font-family:var(--display); font-size:34px; margin:6px 0 0;">Drop {{ '%02d'|format(latest_drop) }}</h2>
+      <p class="dim" style="margin-top:8px;">{{ drop_items|length }} pieces, limited stock.</p>
+    </div>
+    <div class="drop-no">{{ '%02d'|format(latest_drop) }}</div>
+  </div>
+
+  <div class="product-grid">
+    {% for p in drop_items %}
+    <a class="ticket" href="{{ url_for('product_detail', product_id=p.id) }}">
+      <div class="ticket-tags">
+        {% for t in p.tags %}<span class="tag tag-{{ t }}">{{ t }}</span>{% endfor %}
+      </div>
+      <div class="ticket-art">{{ icons.product_icon(p.icon) }}</div>
+      <hr class="ticket-divider">
+      <div class="ticket-sku">{{ p.sku }}</div>
+      <h3>{{ p.name }}</h3>
+      <div class="dim" style="font-size:13px;">{{ p.category }}</div>
+      <div class="price-row">
+        <span class="price">{{ format_price(p.price) }}</span>
+        {% if p.compare_at %}<span class="price-strike">{{ format_price(p.compare_at) }}</span>{% endif %}
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section container">
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">Picked for you</span>
+      <h2>Featured</h2>
+    </div>
+    <a class="view-all" href="{{ url_for('products_page') }}">View all products →</a>
+  </div>
+  <div class="product-grid">
+    {% for p in featured %}
+    <a class="ticket" href="{{ url_for('product_detail', product_id=p.id) }}">
+      <div class="ticket-tags">
+        {% for t in p.tags %}<span class="tag tag-{{ t }}">{{ t }}</span>{% endfor %}
+      </div>
+      <div class="ticket-art">{{ icons.product_icon(p.icon) }}</div>
+      <hr class="ticket-divider">
+      <div class="ticket-sku">{{ p.sku }}</div>
+      <h3>{{ p.name }}</h3>
+      <div class="dim" style="font-size:13px;">{{ p.category }}</div>
+      <div class="price-row">
+        <span class="price">{{ format_price(p.price) }}</span>
+        {% if p.compare_at %}<span class="price-strike">{{ format_price(p.compare_at) }}</span>{% endif %}
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+{% endblock %}
